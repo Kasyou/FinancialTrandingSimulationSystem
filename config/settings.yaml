@@ -1,0 +1,46 @@
+# ============================================================
+# Financial Trading System Configuration
+# ============================================================
+
+# --- Account ---
+account:
+  initial_cash: 1000000.0          # 初始资金（元）
+
+# --- Trading Fees ---
+fees:
+  commission_rate: 0.00025         # 佣金费率（双向）
+  min_commission: 5.0              # 最低佣金（元）
+  stamp_tax_rate: 0.001            # 印花税（仅卖出）
+  transfer_fee_rate: 0.00002       # 过户费（双向）
+
+# --- Slippage ---
+slippage:
+  enabled: true
+  type: "fixed"                    # fixed 或 percentage
+  fixed_bps: 2.0                   # 固定滑点（BP，1BP=0.01%）
+  percentage: 0.0002               # 百分比滑点（固定模式时忽略）
+
+# --- Risk Management ---
+risk:
+  max_position_pct: 0.20           # 单一标的最大持仓占比
+  max_industry_pct: 0.40           # 单一行业最大持仓占比
+  max_drawdown_pct: 0.25           # 全局最大回撤触发停止
+  stop_loss_pct: 0.10              # 单笔持仓止损线（亏损超此比例强制平仓）
+  max_daily_trades: 50             # 单日最大交易次数
+  enabled: true
+
+# --- Data Feed ---
+data_feed:
+  source: "akshare"                # akshare / baostock
+  cache_dir: "./data/"
+  cache_format: "parquet"          # parquet / sqlite
+  rate_limit_seconds: 1.0          # API 调用间隔
+
+# --- Backtest ---
+backtest:
+  benchmark: "000300"              # 基准指数代码（沪深300）
+  frequency: "daily"              # daily / minute
+
+# --- Database ---
+database:
+  path: "./data/trading.db"
